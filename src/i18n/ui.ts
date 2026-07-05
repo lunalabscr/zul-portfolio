@@ -17,6 +17,15 @@ export const ui = {
     "nav.lavanda": "Lavanda",
     "nav.contact": "Contacto",
 
+    // Section eyebrows
+    "eyebrow.bio": "01 — Bio",
+    "eyebrow.music": "02 — Música",
+    "eyebrow.videos": "03 — Videos",
+    "eyebrow.store": "04 — Tienda",
+    "eyebrow.concerts": "05 — Conciertos",
+    "eyebrow.lavanda": "06 — Lavanda",
+    "eyebrow.contact": "07 — Contacto",
+
     // Bio section
     "bio.title": "BIO",
     "bio.text.paragraph1":
@@ -83,6 +92,15 @@ export const ui = {
     "nav.concerts": "Concerts",
     "nav.lavanda": "Lavanda",
     "nav.contact": "Contact",
+
+    // Section eyebrows
+    "eyebrow.bio": "01 — Bio",
+    "eyebrow.music": "02 — Music",
+    "eyebrow.videos": "03 — Videos",
+    "eyebrow.store": "04 — Store",
+    "eyebrow.concerts": "05 — Concerts",
+    "eyebrow.lavanda": "06 — Lavanda",
+    "eyebrow.contact": "07 — Contact",
 
     // Bio section
     "bio.title": "BIO",

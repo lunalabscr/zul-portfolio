@@ -3,57 +3,81 @@
 @use "@styles/fonts";
 
 .bio {
-  display: flex;
-  flex-direction: column;
+  position: relative;
   scroll-margin-top: 68px;
+  background-color: colors.$light-yellow;
+  overflow: hidden;
+  padding: clamp(80px, 11vw, 150px) clamp(20px, 6vw, 64px);
 
-  @include mixins.desktop-lg {
-    flex-direction: row;
-  }
-  &__section {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  &__title {
-    font-size: fonts.$xl-size;
-    color: colors.$brown;
-  }
-
-  &__article {
-    @include mixins.container;
-    padding-block: 2rem;
-    display: flex;
-    justify-content: center;
+  &__grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
     align-items: center;
+
+    @include mixins.desktop-lg {
+      grid-template-columns: 0.85fr 1fr;
+      gap: 60px;
+    }
+  }
+
+  &__image-col {
+    position: relative;
+    will-change: transform;
+
+    @include mixins.desktop-lg {
+      margin-top: -60px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: clamp(360px, 52vw, 640px);
+    object-fit: cover;
+    display: block;
+    border-radius: 62% 38% 51% 49% / 42% 48% 52% 58%;
+    box-shadow: 0 40px 80px -30px #0b120744;
+  }
+
+  &__text-col {
+    display: flex;
     flex-direction: column;
+    gap: 22px;
+    align-items: center;
+    text-align: center;
 
     @include mixins.desktop {
       align-items: flex-start;
+      text-align: left;
     }
+  }
+
+  &__eyebrow {
+    font-family: "the_seasonsregular", sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: colors.$light-brown;
+  }
+
+  &__title {
+    font-family: "brown_sugarregular", cursive;
+    font-size: clamp(44px, 6vw, 80px);
+    color: colors.$brown;
+    line-height: 0.98;
+    margin: 0;
   }
 
   &__text {
     font-family: "questrialregular", sans-serif;
     font-size: fonts.$md-size;
-    max-width: 640px;
-  }
-}
-
-.mobile-image {
-  @include mixins.desktop-lg {
-    display: none;
-  }
-}
-
-.full-height-image {
-  height: 100vh;
-  width: 100%;
-  object-fit: cover;
-  display: none;
-  @include mixins.desktop-lg {
-    display: block;
-    object-position: center; // Center the image on larger screens
+    max-width: 560px;
+    line-height: 1.85;
+    color: colors.$black;
+    opacity: 0.85;
+    margin: 0;
   }
 }
