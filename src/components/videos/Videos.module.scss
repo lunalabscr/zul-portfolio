@@ -3,47 +3,79 @@
 @use "@styles/fonts";
 
 .videos {
+  position: relative;
   width: 100%;
-  background-color: colors.$light-green;
-  display: flex;
-  flex-direction: column;
-  place-items: center;
-  justify-content: space-between;
+  background-color: colors.$pale-green;
   scroll-margin-top: 68px;
-  padding-block: 2rem;
-  gap: 1rem;
+  padding: clamp(90px, 12vw, 170px) clamp(20px, 6vw, 64px);
+  overflow: hidden;
 
-  &__title {
-    font-size: fonts.$xl-size;
-    text-align: center;
-    @include mixins.desktop-lg {
-      display: none;
-    }
+  &__wrapper {
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
   }
 
-  &__video {
+  &__header {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 60px;
+  }
+
+  &__eyebrow {
+    font-family: "the_seasonsregular", sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: colors.$green;
+  }
+
+  &__title {
+    font-family: "brown_sugarregular", cursive;
+    font-size: clamp(40px, 5vw, 66px);
+    color: colors.$black;
+    margin: 0;
+  }
+
+  &__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
     align-items: center;
 
     @include mixins.desktop-lg {
-      height: 100dvh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+    }
+  }
+
+  &__video-1 {
+    width: 100%;
+    max-width: 640px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -25px #0b120755;
+  }
+
+  &__video-2 {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -25px #0b120755;
+
+    @include mixins.desktop-lg {
+      margin-top: 100px;
     }
   }
 
   &__iframe {
-    width: 320px;
-    height: 320px;
-
-    @include mixins.desktop {
-      width: 560px;
-      height: 315px;
-    }
-
-    @include mixins.desktop-xl {
-      width: 822px;
-      height: 462px;
-    }
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    display: block;
   }
 }

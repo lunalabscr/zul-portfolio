@@ -195,11 +195,18 @@ const imageUrl = `${siteUrl}/images/ORBITA-11.webp`;
       }
     </script>
     <style>
+      .hero-parallax {
+        position: absolute;
+        inset: -10% 0;
+        will-change: transform;
+      }
+
       .full-height-image {
-        height: 100vh;
+        height: 100%;
         width: 100%;
         object-fit: cover;
         display: block;
+        animation: kenBurns 20s ease-in-out infinite alternate;
 
         @media (max-width: 768px) {
           object-position: top;
@@ -208,25 +215,36 @@ const imageUrl = `${siteUrl}/images/ORBITA-11.webp`;
     </style>
   </head>
   <body>
+    <div class="scroll-progress-track">
+      <div class="scroll-progress-bar" id="scroll-progress"></div>
+    </div>
+
     <Header client:load />
 
     <!-- Hero Section -->
     <main>
-      <section id="home" aria-label="Samantha Zul - Artista Musical">
-        <img
-          class="full-height-image"
-          src={import.meta.env.BASE_URL + "images/ORBITA-11.webp"}
-          srcset={`
-                ${import.meta.env.BASE_URL}images/ORBITA-11-480.webp 480w,
-                ${import.meta.env.BASE_URL}images/ORBITA-11-768.webp 768w,
-                ${import.meta.env.BASE_URL}images/ORBITA-11-1200.webp 1200w,
-                ${import.meta.env.BASE_URL}images/ORBITA-11.webp 1920w
-              `}
-          sizes="(max-width: 768px) 100vw, 70vw"
-          alt="Samantha Zul - Artista Musical de Costa Rica"
-          loading="lazy"
-          decoding="async"
-        />
+      <section id="home" aria-label="Samantha Zul - Artista Musical" class="hero-section">
+        <div class="hero-parallax" data-parallax="0.14">
+          <img
+            class="full-height-image"
+            src={import.meta.env.BASE_URL + "images/ORBITA-11.webp"}
+            srcset={`
+                  ${import.meta.env.BASE_URL}images/ORBITA-11-480.webp 480w,
+                  ${import.meta.env.BASE_URL}images/ORBITA-11-768.webp 768w,
+                  ${import.meta.env.BASE_URL}images/ORBITA-11-1200.webp 1200w,
+                  ${import.meta.env.BASE_URL}images/ORBITA-11.webp 1920w
+                `}
+            sizes="(max-width: 768px) 100vw, 70vw"
+            alt="Samantha Zul - Artista Musical de Costa Rica"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-scroll">
+          <span class="hero-scroll__label">Scroll</span>
+          <span class="hero-scroll__line"></span>
+        </div>
       </section>
 
       <Bio client:load />
@@ -240,4 +258,37 @@ const imageUrl = `${siteUrl}/images/ORBITA-11.webp`;
     <!-- Footer with additional SEO content -->
     <Contact client:idle />
   </body>
+
+  <script>
+    // Handles the hero's plain-HTML parallax div and the scroll-progress
+    // bar — both live outside any React island, so a vanilla listener is
+    // safe here. Reveal-on-scroll and parallax inside React components are
+    // owned by React itself (useReveal/useParallax hooks) to avoid fighting
+    // with island hydration.
+    const parallaxEls = document.querySelectorAll<HTMLElement>(
+      "[data-parallax]"
+    );
+    const progressBar = document.getElementById("scroll-progress");
+
+    const onScroll = () => {
+      const vh = window.innerHeight;
+
+      parallaxEls.forEach((el) => {
+        const speed = parseFloat(el.dataset.parallax || "0.1");
+        const rect = el.getBoundingClientRect();
+        const centerOffset = rect.top + rect.height / 2 - vh / 2;
+        el.style.transform = `translateY(${(-centerOffset * speed).toFixed(1)}px)`;
+      });
+
+      if (progressBar) {
+        const max = document.documentElement.scrollHeight - vh;
+        const p = max > 0 ? window.scrollY / max : 0;
+        progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    onScroll();
+  </script>
 </html>

@@ -5,3 +5,216 @@ html {
   background-color: colors.$light-yellow;
   scroll-behavior: smooth;
 }
+
+::selection {
+  background: colors.$light-green;
+  color: colors.$black;
+}
+
+// ─── Decorative motion ─────────────────────────────────────────────────────
+@keyframes floatBlob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(22px, -28px) scale(1.06);
+  }
+}
+
+@keyframes floatBlobSlow {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-26px, 24px) scale(1.05);
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1.16);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lift {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 40px 80px -30px #0b120755;
+  }
+}
+
+// Absolutely-positioned, blurred organic shape used to add depth to section
+// backgrounds. Position/size/color/animation are supplied per-instance via
+// inline style since they differ per section.
+.deco-blob {
+  position: absolute;
+  border-radius: 62% 38% 55% 45% / 45% 55% 45% 55%;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+// ─── Section wave transition ───────────────────────────────────────────────
+// Pulls a section up over the one before it and rounds its top edge, so
+// sections read as a continuous ribbon rather than hard stacked blocks.
+.wave-top {
+  position: relative;
+  margin-top: -60px;
+  border-radius: 50% 50% 0 0 / 70px 70px 0 0;
+}
+
+// ─── Scroll progress bar ───────────────────────────────────────────────────
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 30;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: colors.$light-green;
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
+}
+
+// ─── Scroll-reveal ─────────────────────────────────────────────────────────
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-reveal="left"] {
+  transform: translateX(-28px);
+}
+
+[data-reveal="right"] {
+  transform: translateX(28px);
+}
+
+// The "revealed" class is set once on a section's outer ref by useReveal,
+// then cascades to every descendant [data-reveal] — this keeps the
+// intersection observer entirely React-owned (one hook call per section)
+// instead of an external script mutating hydrated DOM.
+.revealed [data-reveal] {
+  opacity: 1;
+  transform: translate(0);
+}
+
+[data-reveal-delay="1"] {
+  transition-delay: 0.1s;
+}
+[data-reveal-delay="2"] {
+  transition-delay: 0.2s;
+}
+[data-reveal-delay="3"] {
+  transition-delay: 0.35s;
+}
+
+// ─── Hero overlay ──────────────────────────────────────────────────────────
+.hero-section {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #0b120722 0%,
+    transparent 30%,
+    transparent 70%,
+    #0b120744 100%
+  );
+  pointer-events: none;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 42px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-scroll__label {
+  font-family: "the_seasonsregular", sans-serif;
+  color: colors.$light-yellow;
+  opacity: 0.8;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero-scroll__line {
+  width: 1px;
+  height: 40px;
+  background: colors.$light-yellow;
+  animation: scrollCue 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollCue {
+  0% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0.2;
+  }
+}
+
+// ─── Section title decoration ──────────────────────────────────────────────
+.section-title {
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 40px;
+    height: 2px;
+    background-color: currentColor;
+    opacity: 0.4;
+    transition: width 0.6s ease;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+}

@@ -7,10 +7,10 @@
   width: 100%;
   position: fixed;
   top: 0;
-  transition: background-color 0.3s ease-in-out;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  backdrop-filter: blur(8px);
 
-  z-index: 1;
+  z-index: 20;
 
   &__title {
     font-size: fonts.$lg-size;
@@ -20,8 +20,13 @@
     }
   }
 
-  &__header-icon {
-    font-size: x-large;
+  &__brand {
+    text-decoration: none;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &:hover {
+      transform: translateY(-1px);
+    }
   }
 
   &__toggle-events {
@@ -30,8 +35,6 @@
 
   &__title-events {
     color: colors.$black;
-    @include mixins.desktop {
-    }
   }
 
   &--bio {
@@ -57,8 +60,12 @@
     background-color: colors.$brown;
   }
 
+  &--lavanda {
+    background-color: colors.$green;
+  }
+
   &--contact {
-    background-color: colors.$light-blue;
+    background-color: colors.$green;
   }
 
   &__nav {
@@ -73,8 +80,19 @@
       height: 5rem;
     }
 
+    &__wrap {
+      display: none;
+      position: relative;
+
+      @include mixins.desktop-lg {
+        display: block;
+      }
+    }
+
     &__ul {
       display: none;
+      margin: 0;
+      padding: 0;
 
       @include mixins.desktop-lg {
         display: flex;
@@ -83,53 +101,17 @@
       }
     }
 
-    &__toggle {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      height: 24px;
-      width: 24px;
-      color: colors.$light-yellow;
-      background: none;
-      border: none;
-      padding: 0;
-      transition: color 0.3s ease-in-out;
-
-      @include mixins.desktop-lg {
-        display: none;
-      }
-
-      &:hover {
-        opacity: 0.8;
-      }
-    }
-
-    &__open-menu {
+    // Sliding pill that glides beneath the hovered/active link.
+    &__indicator {
       position: absolute;
-      height: 0px;
-      overflow: hidden;
-      width: 100%;
-      background-color: colors.$light-yellow;
-
-      &--open {
-        position: absolute;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        overflow: hidden;
-        gap: 2rem;
-        height: 100vh;
-        width: 100%;
-        padding: 1rem;
-        padding-top: 3rem;
-        background-color: colors.$dark-green-translucent;
-      }
-    }
-
-    &__drawer-title {
-      font-size: fonts.$xl-size;
-      color: colors.$light-yellow;
+      bottom: -6px;
+      left: 0;
+      height: 2px;
+      border-radius: 2px;
+      background-color: currentColor;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      pointer-events: none;
     }
 
     &__link {
@@ -137,6 +119,8 @@
       text-decoration: none;
       font-size: fonts.$lg-size;
       font-family: "the_seasonsregular", sans-serif;
+      position: relative;
+      transition: opacity 0.2s ease, color 0.3s ease;
 
       @media (max-width: 768px) {
         color: colors.$light-yellow;
@@ -145,6 +129,144 @@
       @include mixins.desktop-lg {
         font-size: fonts.$md-size;
       }
+    }
+  }
+
+  // ─── Hamburger ────────────────────────────────────────────────────────────
+  &__burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: colors.$light-yellow;
+    position: relative;
+    z-index: 21;
+
+    @include mixins.desktop-lg {
+      display: none;
+    }
+
+    &__bar {
+      display: block;
+      width: 26px;
+      height: 2px;
+      border-radius: 2px;
+      background-color: currentColor;
+      transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.3s ease, width 0.3s ease;
+    }
+
+    &--open {
+      .header__burger__bar {
+        &:nth-child(1) {
+          transform: translateY(8px) rotate(45deg);
+        }
+        &:nth-child(2) {
+          opacity: 0;
+          transform: scaleX(0.3);
+        }
+        &:nth-child(3) {
+          transform: translateY(-8px) rotate(-45deg);
+        }
+      }
+    }
+  }
+
+  // ─── Mobile drawer ─────────────────────────────────────────────────────────
+  // Lower than .header's own z-index (20) so the fixed header bar — and
+  // the burger/close button in it — always stays clickable above the
+  // full-screen drawer overlay.
+  &__drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 18;
+    overflow: hidden;
+    background-color: colors.$dark-green-translucent;
+    backdrop-filter: blur(6px);
+    clip-path: circle(0% at calc(100% - 38px) 38px);
+    transition: clip-path 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+    pointer-events: none;
+
+    @include mixins.desktop-lg {
+      display: none;
+    }
+
+    &--open {
+      clip-path: circle(150% at calc(100% - 38px) 38px);
+      pointer-events: auto;
+    }
+
+    &__blob {
+      width: 320px;
+      height: 320px;
+      top: -80px;
+      right: -100px;
+      background: #a5d17422;
+    }
+
+    &__list {
+      position: relative;
+      height: 100%;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+      margin: 0;
+    }
+
+    &__item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+      .header__drawer--open & {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      a {
+        text-decoration: none;
+        color: colors.$light-yellow;
+        font-family: "the_seasonsregular", sans-serif;
+        font-size: 24px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        position: relative;
+
+        &::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: -4px;
+          width: 0;
+          height: 1px;
+          background-color: currentColor;
+          transition: width 0.3s ease;
+        }
+
+        &:hover::after {
+          width: 100%;
+        }
+      }
+    }
+
+    &__brand {
+      font-family: "brown_sugarregular", cursive !important;
+      font-size: 28px !important;
+      letter-spacing: 0.5px !important;
+      text-transform: none !important;
+      margin-bottom: 1rem;
     }
   }
 }
